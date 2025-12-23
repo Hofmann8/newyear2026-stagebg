@@ -1,26 +1,319 @@
 @import "tailwindcss";
 
+/* ===== Gala Background System - Global Styles ===== */
+/* Requirements: 10.1 - Deep blue-purple base color scheme */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary color palette - based on reference design */
+  --gala-bg-primary: #0b0d2a;
+  --gala-bg-secondary: #4a2485;
+  --gala-cyan: #00f2ff;
+  --gala-magenta: #ff00cc;
+  --gala-purple: #8b2e8b;
+  
+  /* Text colors */
+  --gala-text-primary: #ffffff;
+  --gala-text-secondary: rgba(255, 255, 255, 0.8);
+  --gala-text-muted: rgba(255, 255, 255, 0.6);
+  
+  /* Glow effects */
+  --gala-glow-cyan: rgba(0, 242, 255, 0.5);
+  --gala-glow-magenta: rgba(255, 0, 204, 0.4);
+  
+  /* Control panel colors */
+  --control-bg: #1f2937;
+  --control-bg-secondary: #374151;
+  --control-border: #4b5563;
+  
+  /* Tailwind overrides */
+  --background: var(--gala-bg-primary);
+  --foreground: var(--gala-text-primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: monospace;
+  
+  /* Custom gala colors for Tailwind */
+  --color-gala-primary: var(--gala-bg-primary);
+  --color-gala-secondary: var(--gala-bg-secondary);
+  --color-gala-cyan: var(--gala-cyan);
+  --color-gala-magenta: var(--gala-magenta);
+  --color-gala-purple: var(--gala-purple);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base body styles */
+body {
+  background: var(--gala-bg-primary);
+  background-image: 
+    radial-gradient(circle at 50% 100%, var(--gala-bg-secondary) 0%, var(--gala-bg-primary) 60%),
+    linear-gradient(to top, #000 0%, transparent 100%);
+  color: var(--gala-text-primary);
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  overflow: hidden;
+}
+
+/* ===== 字体定义 ===== */
+/* 标题字体 - 花体/行书，越夸张飘逸越好 */
+.font-title {
+  font-family: "Ma Shan Zheng", "Zhi Mang Xing", "ZCOOL XiaoWei", "Long Cang", "Liu Jian Mao Cao", "KaiTi", cursive;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+}
+
+/* 正文字体 - 黑体，严肃板正大气 */
+.font-body {
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Heiti SC", sans-serif;
+  font-weight: 500;
+}
+
+/* ===== Ultra-wide screen scaling (7360x3060) ===== */
+/* Base font size scales with viewport width for ultra-wide displays */
+html {
+  font-size: clamp(16px, 1.5vw, 48px);
+}
+
+@media (min-width: 5000px) {
+  html {
+    font-size: 2vw;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 7000px) {
+  html {
+    font-size: 2.5vw;
+  }
+}
+
+/* ===== Custom Animations ===== */
+
+/* Star twinkle animation - GPU accelerated */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Beam pulse animation - GPU accelerated */
+@keyframes beam-pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-beam-pulse {
+  animation: beam-pulse ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Hexagon pulse animation - GPU accelerated */
+@keyframes hex-pulse {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.animate-hex-pulse {
+  animation: hex-pulse ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Float animation for particles */
+@keyframes float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-50vh) scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Glow pulse animation */
+@keyframes glow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+/* Blink animation for stars */
+@keyframes blink {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale in animation for hexagons */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Number rolling animation */
+@keyframes numberRoll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+/* Pulse glow animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--gala-glow-cyan), 0 0 40px var(--gala-glow-magenta);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--gala-glow-cyan), 0 0 80px var(--gala-glow-magenta);
+  }
+}
+
+/* ===== Animation Utility Classes ===== */
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-blink {
+  animation: blink 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ===== Gradient Text Styles ===== */
+
+.gradient-text-gala {
+  background: linear-gradient(135deg, var(--gala-cyan) 0%, #ffffff 50%, var(--gala-magenta) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px var(--gala-glow-cyan));
+}
+
+/* ===== Hexagon Shape ===== */
+
+.hex-shape {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* ===== Glow Effects ===== */
+
+.glow-cyan {
+  box-shadow: 0 0 20px var(--gala-glow-cyan);
+}
+
+.glow-magenta {
+  box-shadow: 0 0 20px var(--gala-glow-magenta);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 10px var(--gala-glow-cyan);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 10px var(--gala-glow-magenta);
+}
+
+/* ===== Bottom Glow Effect ===== */
+
+.bottom-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 200px;
+  background: radial-gradient(ellipse at center bottom, var(--gala-glow-magenta) 0%, var(--gala-glow-cyan) 30%, transparent 70%);
+  z-index: 5;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* ===== Sub-title Bar Style ===== */
+
+.sub-title-bar {
+  background: linear-gradient(90deg, rgba(74, 36, 133, 0) 0%, rgba(139, 46, 139, 0.8) 50%, rgba(74, 36, 133, 0) 100%);
+  padding: 10px 40px;
+  display: inline-block;
+  border-radius: 4px;
 }
